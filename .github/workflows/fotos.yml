@@ -1,0 +1,35 @@
+name: Reducir fotos
+on:
+  push:
+    branches: [web-segura]
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          pip install -q pillow
+          cat > /tmp/f.py <<'FIN'
+          import glob, os
+          from PIL import Image, ImageOps
+          for f in glob.glob('fotos/*') + ['og-image.jpg']:
+              im = Image.open(f)
+              tope = 1200 if f == 'og-image.jpg' else 2000
+              if max(im.size) <= 2100:
+                  continue
+              icc = im.info.get('icc_profile')
+              im = ImageOps.exif_transpose(im).convert('RGB')
+              im.thumbnail((tope, tope), Image.LANCZOS)
+              im.save(f, 'JPEG', quality=84, optimize=True, progressive=True, icc_profile=icc)
+              print(f, im.size, os.path.getsize(f))
+          FIN
+          python3 /tmp/f.py
+          rm .github/workflows/fotos.yml
+          git config user.name conGracia
+          git config user.email hola@congracia.pro
+          git add -A
+          git commit -qm 'Fotos reducidas para que la web cargue antes'
+          git push
