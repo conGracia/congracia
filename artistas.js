@@ -8,7 +8,7 @@ const ARTISTAS = [
     nombre: 'David Vargas',
     categoria: 'Entretenimiento',
     pais: 'España',
-    bio: "David Vargas es presentador y animador de eventos con base en Madrid. Con años de experiencia en los escenarios y 3 shows de comedia a sus espaldas, sabe conectar con cualquier tipo de público. Ha presentado eventos corporativos para empresas como Feuvert y actualmente combina su faceta de presentador con su show 'Mama ya no paga el alquiler'. Un perfil versátil para festivales, celebraciones de empresa y cualquier evento que necesite una voz que enganche",
+    bio: "Un buen evento necesita a alguien que lo lleve. David Vargas es presentador y cómico en Madrid. Se ha curtido en el escenario con tres shows de comedia propios, y sabe leer al público, mantener el ritmo y resolver imprevistos.\n\nHa llevado ese oficio al mundo de la empresa con Feuvert. Presenta eventos corporativos, galas y celebraciones y, si quieres cerrar con risas, añade un monólogo de 30 minutos. Disponible en Madrid y en toda España.",
     fotos: ['1776887582312-lakzpo4dfrs.jpg', '1779351636931-05iuv5piwtln.jpg', '1779351765728-9oa9kkcbwn5.jpg'],
     ig: '@rieconda', igShow: true,
     tarifa: 'A consultar',
