@@ -35,7 +35,7 @@ const ARTISTAS = [
     nombre: 'SCVR',
     categoria: 'Música',
     pais: 'España',
-    bio: 'SCVR es un joven que desde Madrid está construyendo su propio camino dentro del género urbano. Con una propuesta auténtica, su música nace de lo que vive y lo que siente, conectando de forma natural con su generación. Actualmente presente en Spotify y YouTube, SCVR está en sus primeros pasos pero con una identidad artística ya muy definida.',
+    bio: 'SCVR es un artista urbano de Madrid. En septiembre de 2026 publicó «Desde el Cuarto de Tejares», un EP de 9 temas y 22 minutos, grabado donde todo empezó y con el reguetón de siempre.\n\nSu música nace de lo que vive y lo que siente, y conecta de forma natural con su generación. Ya puedes escucharlo en las plataformas, y ahora quiere llevarlo al directo.',
     fotos: ['scvr-1.jpeg', '1775750131211-elqaaui1jn4.jpg', '1775750135709-r2g1so0svx9.jpg'],
     ig: '@akascvr', igShow: true,
     spotifyUrl: 'https://open.spotify.com/intl-es/artist/4DuXdUXkRz6vrrMKnnfqTM?si=thBsLgl9RsyHv-bdH9QXpA',
