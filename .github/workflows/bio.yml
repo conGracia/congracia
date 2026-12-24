@@ -1,0 +1,33 @@
+name: Actualizar biografia
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  bio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          cat > /tmp/f.py <<'FIN'
+          import re
+          h = open('artistas.js', encoding='utf-8').read()
+          b = "Un buen evento necesita a alguien que lo lleve. David Vargas es presentador y cómico en Madrid. Se ha curtido en el escenario con tres shows de comedia propios, y sabe leer al público, mantener el ritmo y resolver imprevistos.\\n\\nHa llevado ese oficio al mundo de la empresa con Feuvert. Presenta eventos corporativos, galas y celebraciones y, si quieres cerrar con risas, añade un monólogo de 30 minutos. Disponible en Madrid y en toda España."
+          h, n = re.subn(r'    bio: "David Vargas es[^\n]*\n', lambda m: '    bio: "' + b + '",\n', h)
+          assert n == 1
+          open('artistas.js', 'w', encoding='utf-8').write(h)
+          h = open('index.html', encoding='utf-8').read()
+          a = 'id="artista-bio" style="'
+          assert h.count(a) == 1
+          open('index.html', 'w', encoding='utf-8').write(h.replace(a, a + 'white-space:pre-line;'))
+          FIN
+          python3 /tmp/f.py
+          echo '86f595130bd07c68c30465bc8ca3b26bef9cbe8214ce7de4c000543f83742db6  artistas.js' | sha256sum -c
+          rm .github/workflows/bio.yml
+          git config user.name conGracia
+          git config user.email hola@congracia.pro
+          git add -A
+          git commit -qm 'Nueva biografia de David Vargas'
+          git push
