@@ -7,19 +7,14 @@
 <meta name="description" content="Descubre talento emergente hispanohablante en música, influencers, modelos, arte visual y entretenimiento. La agencia de referencia en España y Latinoamérica.">
 <meta property="og:title" content="ConGracia — Directorio de Talento Hispanohablante">
 <meta property="og:description" content="Descubre talento emergente hispanohablante en música, influencers, modelos, arte visual y entretenimiento.">
-<meta property="og:image" content="https://tjkxopwxgywszhfpgvsk.supabase.co/storage/v1/object/public/artistas/FotoVic33%20CG3.jpg">
+<meta property="og:image" content="https://congracia.pro/og-image.jpg">
 <meta property="og:url" content="https://congracia.pro">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ConGracia — Directorio de Talento Hispanohablante">
 <meta name="twitter:description" content="Descubre talento emergente hispanohablante en música, influencers, modelos, arte visual y entretenimiento.">
-<meta name="twitter:image" content="https://tjkxopwxgywszhfpgvsk.supabase.co/storage/v1/object/public/artistas/FotoVic33%20CG3.jpg">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const _surl = 'https://tjkxopwxgywszhfpgvsk.supabase.co';
-const _skey = 'sb_publishable_6zOTfBbPPy8ase0OGh7fXQ_mDJ8WJlv';
-const sb = supabase.createClient(_surl, _skey);
-</script>
+<meta name="twitter:image" content="https://congracia.pro/og-image.jpg">
+<script src="/artistas.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -249,8 +244,6 @@ nav {
   font-family:'DM Sans',sans-serif;
 }
 .view-btn.active { background:var(--negro); color:var(--blanco); border-color:var(--negro); }
-.admin-only { display: none !important; }
-.admin-mode .admin-only { display: inline-block !important; }
 
 .platform-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--borde); }
 .platform-badge { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--gris); background:var(--fondo); border:1px solid var(--borde); border-radius:20px; padding:3px 10px; }
@@ -652,7 +645,6 @@ nav {
     <button class="nav-link" onclick="mostrarPagina('directorio')">Directorio</button>
     <button class="nav-link" onclick="mostrarPagina('marcas')">Para marcas</button>
     <button class="nav-link" onclick="mostrarPagina('contacto')">Contacto</button>
-    <button class="nav-cta admin-only" onclick="abrirFormulario()">+ Añadir artista</button>
   </div>
 </nav>
 
@@ -798,7 +790,6 @@ nav {
       <input class="search-input" type="text" placeholder="Buscar..." oninput="buscar(this.value)">
       <button class="view-btn active" id="btn-grid" onclick="setVista('grid')">⊞</button>
       <button class="view-btn" id="btn-list" onclick="setVista('list')">☰</button>
-      <button class="btn-add-sm admin-only" onclick="abrirFormulario()">+ Añadir</button>
     </div>
   </div>
   <div class="grid-view" id="grid-view"></div>
@@ -815,7 +806,7 @@ nav {
         <p class="contact-info-desc">Si representas una marca, organizas eventos, buscas talento para un proyecto personal o quieres acceder al directorio completo, escríbenos.</p>
         <div class="contact-item">
           <div class="contact-item-icon">✉</div>
-          <div><div class="contact-item-label">Email</div><div class="contact-item-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d2babdbeb392b1bdbcb5a0b3b1bbb3fcb7a1">[email&#160;protected]</a></div></div>
+          <div><div class="contact-item-label">Email</div><div class="contact-item-val"><a href="mailto:hola@congracia.pro" style="color:inherit;text-decoration:none;">hola@congracia.pro</a></div></div>
         </div>
         <div class="contact-item">
           <div class="contact-item-icon">📱</div>
@@ -919,70 +910,19 @@ nav {
 </div>
 
 <!-- FORM MODAL -->
-<div class="overlay" id="overlay-form" onclick="cerrarFormulario(event)">
-  <div class="form-modal">
-    <h2>Añadir artista</h2>
-    <div class="form-row">
-      <div class="form-group"><label>Nombre artístico</label><input type="text" id="f-nombre" placeholder="Ej: María Sánchez"></div>
-      <div class="form-group"><label>Categoría</label>
-        <select id="f-categoria"><option>Música</option><option>Influencer</option><option>Modelo</option><option>Arte Visual</option><option>Entretenimiento</option></select>
-      </div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>País</label><input type="text" id="f-pais" placeholder="Ej: España"></div>
-      <div class="form-group"><label>Tarifa orientativa</label><input type="text" id="f-tarifa" placeholder="Ej: 300–800€"></div>
-    </div>
-    <div class="form-group">
-      <label>📸 Fotos del artista <span style="font-weight:400;color:var(--gris)">(hasta 6 · la primera es la principal)</span></label>
-      <div class="fotos-upload-grid" id="f-fotos-grid"></div>
-      <input type="file" id="f-foto-file-input" accept="image/*" style="display:none" onchange="handleFotoSlot(this,'f')">
-      <div class="upload-status" id="f-fotos-status"></div>
-    </div>
-    <div class="form-group"><label>Bio corta</label><textarea id="f-bio" placeholder="3-4 líneas describiendo al artista..."></textarea></div>
-    <div class="form-row">
-      <div class="form-group"><label>📱 Instagram</label><input type="text" id="f-ig" placeholder="@usuario">
-        <div class="checkbox-row"><input type="checkbox" id="f-ig-show" checked><label for="f-ig-show">Mostrar</label></div>
-      </div>
-      <div class="form-group"><label>TikTok</label><input type="text" id="f-tiktok" placeholder="@usuario">
-        <div class="checkbox-row"><input type="checkbox" id="f-tiktok-show"><label for="f-tiktok-show">Mostrar</label></div>
-      </div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>🎵 Spotify (oyentes/mes)</label><input type="text" id="f-spotify" placeholder="Ej: 1.2K">
-        <div class="checkbox-row"><input type="checkbox" id="f-spotify-show" checked><label for="f-spotify-show">Mostrar</label></div>
-      </div>
-      <div class="form-group"><label>▶️ YouTube (suscriptores)</label><input type="text" id="f-youtube" placeholder="Ej: 352">
-        <div class="checkbox-row"><input type="checkbox" id="f-youtube-show" checked><label for="f-youtube-show">Mostrar</label></div>
-      </div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>🔗 URL Spotify</label><input type="text" id="f-spotify-url" placeholder="https://open.spotify.com/..."></div>
-      <div class="form-group"><label>🔗 URL YouTube</label><input type="text" id="f-youtube-url" placeholder="https://youtube.com/..."></div>
-    </div>
-    <div class="form-group"><label>Engagement rate</label><input type="text" id="f-engagement" placeholder="Ej: 4.2%"></div>
-    <div class="modal-actions">
-      <button class="btn-cancel" onclick="cerrarOverlay('overlay-form')">Cancelar</button>
-      <button class="btn-save" onclick="guardarArtista()">Guardar artista</button>
-    </div>
-  </div>
-</div>
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 let artistas = [];
 let filtroActivo = 'todos';
 let busquedaActiva = '';
 let vistaActiva = 'grid';
 let categoriasActivas = ["Música","Influencer","Modelo","Arte Visual","Entretenimiento"];
 
-async function cargarConfig() {
-  const {data, error} = await sb.from('config').select('valor').eq('clave','categorias_activas').single();
-  if(!error && data) {
-    try { categoriasActivas = JSON.parse(data.valor); } catch(e) {}
-  }
-  await cargarArtistas();
+function cargarArtistas() {
+  categoriasActivas = CATEGORIAS;
+  artistas = ARTISTAS; // se muestran en el orden de artistas.js
+  renderizar();
+  actualizarLanding();
 }
-
-// rutaInicial se llama desde cargarConfig().then(rutaInicial) al inicio
 
 const iniciales = n => n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const toSlug = n => n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -1044,53 +984,6 @@ function renderGaleriaArtista(fotos) {
 }
 
 // ===== SISTEMA FOTOS DINÁMICAS EN FORMULARIO =====
-let fFotos = []; // fotos para form añadir
-let eFotos = []; // fotos para form editar
-
-function renderFotosGrid(prefix) {
-  const fotos = prefix === 'f' ? fFotos : eFotos;
-  const grid = document.getElementById(prefix + '-fotos-grid');
-  grid.innerHTML = '';
-  fotos.forEach(function(url, i) {
-    const slot = document.createElement('div');
-    slot.className = 'foto-upload-slot has-foto';
-    const img = document.createElement('img');
-    img.src = url;
-    const removeBtn = document.createElement('button');
-    removeBtn.className = 'slot-remove';
-    removeBtn.textContent = '✕';
-    removeBtn.onclick = (function(idx, p){ return function(e){ e.stopPropagation(); (p==='f'?fFotos:eFotos).splice(idx,1); renderFotosGrid(p); }; })(i, prefix);
-    slot.appendChild(img);
-    slot.appendChild(removeBtn);
-    grid.appendChild(slot);
-  });
-  if(fotos.length < 6) {
-    const add = document.createElement('div');
-    add.className = 'foto-slot-add';
-    add.innerHTML = '<span style="font-size:20px">+</span><span>Añadir foto</span>';
-    add.onclick = function() { document.getElementById(prefix+'-foto-file-input').click(); };
-    grid.appendChild(add);
-  }
-}
-
-async function handleFotoSlot(input, prefix) {
-  const file = input.files[0];
-  if(!file) return;
-  const fotos = prefix === 'f' ? fFotos : eFotos;
-  if(fotos.length >= 6) return;
-  const statusEl = document.getElementById(prefix + '-fotos-status');
-  statusEl.textContent = 'Subiendo...';
-  const ext = file.name.split('.').pop();
-  const path = 'fotos/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.' + ext;
-  const {data, error} = await sb.storage.from('artistas').upload(path, file, {upsert:true});
-  if(error) { statusEl.textContent = 'Error: ' + error.message; return; }
-  const {data: urlData} = sb.storage.from('artistas').getPublicUrl(path);
-  fotos.push(urlData.publicUrl);
-  renderFotosGrid(prefix);
-  statusEl.textContent = '✓ Foto añadida';
-  setTimeout(function(){ statusEl.textContent=''; }, 2000);
-  input.value = '';
-}
 
 function irAtras() {
   if(history.length > 1) history.back();
@@ -1132,13 +1025,13 @@ function abrirPaginaArtista(idx, pushState=true) {
   const links = document.getElementById('artista-links');
   links.innerHTML = '';
   if(a.ig && a.igShow) {
-    links.innerHTML += '<a class="profile-link" href="https://instagram.com/'+a.ig.replace('@','')+'" target="_blank">📱 Instagram '+a.ig+'</a>';
+    links.innerHTML += '<a class="profile-link" href="https://instagram.com/'+a.ig.replace('@','')+'" target="_blank" rel="noopener">📱 Instagram '+a.ig+'</a>';
   }
   if(a.spotifyUrl) {
-    links.innerHTML += '<a class="profile-link" href="'+a.spotifyUrl+'" target="_blank">🎵 Spotify</a>';
+    links.innerHTML += '<a class="profile-link" href="'+a.spotifyUrl+'" target="_blank" rel="noopener">🎵 Spotify</a>';
   }
   if(a.youtubeUrl) {
-    links.innerHTML += '<a class="profile-link" href="'+a.youtubeUrl+'" target="_blank">▶️ YouTube</a>';
+    links.innerHTML += '<a class="profile-link" href="'+a.youtubeUrl+'" target="_blank" rel="noopener">▶️ YouTube</a>';
   }
   if(a.tiktok && a.tiktokShow) {
     links.innerHTML += '<a class="profile-link" href="#">TikTok '+a.tiktok+'</a>';
@@ -1189,7 +1082,7 @@ function renderizar() {
   // GRID
   const gv = document.getElementById('grid-view');
   if(!lista.length) {
-    gv.innerHTML = '<div class="empty"><div class="empty-icon">✦</div><p>Sin artistas todavía. ¡Añade el primero!</p></div>';
+    gv.innerHTML = '<div class="empty"><div class="empty-icon">✦</div><p>No hay artistas que coincidan con tu búsqueda.</p></div>';
   } else {
     gv.innerHTML = lista.map((a,i)=>`
       <div class="card" style="animation-delay:${i*0.04}s" onclick="abrirPaginaArtista(${artistas.indexOf(a)})">
@@ -1209,7 +1102,6 @@ function renderizar() {
             ${a.tarifa ? '<span class="platform-badge">💶 ' + a.tarifa + '</span>' : ''}
           </div>
         </div>
-        ${document.body.classList.contains('admin-mode') ? '<div style="display:flex;gap:8px;padding:10px 1.25rem;border-top:1px solid var(--borde);"><button onclick="event.stopPropagation();abrirEditar(' + artistas.indexOf(a) + ')" style="flex:1;padding:6px;font-size:12px;border:1px solid var(--borde);border-radius:6px;background:transparent;cursor:pointer;color:var(--gris);">Editar</button></div>' : ''}
       </div>`).join('');
   }
   // LIST
@@ -1295,36 +1187,6 @@ function actualizarLanding() {
   }
 }
 
-async function toggleCategoria(cat) {
-  const idx = categoriasActivas.indexOf(cat);
-  if(idx > -1) categoriasActivas.splice(idx, 1);
-  else categoriasActivas.push(cat);
-  await sb.from('config').upsert({clave:'categorias_activas', valor:JSON.stringify(categoriasActivas)});
-  renderCatAdmin();
-  actualizarLanding();
-  renderizar();
-}
-
-function renderCatAdmin() {
-  const el = document.getElementById('admin-cats-panel');
-  if(!el) return;
-  const todas = ['Música','Influencer','Modelo','Arte Visual','Entretenimiento'];
-  el.innerHTML = '';
-  todas.forEach(function(c) {
-    const activa = categoriasActivas.includes(c);
-    const label = document.createElement('label');
-    label.style.cssText = 'display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:6px 0;border-bottom:1px solid var(--borde);';
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.checked = activa;
-    cb.style.cssText = 'width:16px;height:16px;';
-    cb.onchange = (function(cat){ return function(){ toggleCategoria(cat); }; })(c);
-    label.appendChild(cb);
-    label.appendChild(document.createTextNode(' ' + CAT_INFO[c].icon + ' ' + CAT_INFO[c].label));
-    el.appendChild(label);
-  });
-}
-
 function filtrar(cat, btn) {
   filtroActivo = cat;
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
@@ -1367,10 +1229,10 @@ function abrirPerfil(idx) {
   if(a.engagement) statsHtml.push('<div class="profile-stat-card"><span class="profile-stat-num">' + a.engagement + '</span><span class="profile-stat-label">Engagement</span></div>');
   document.getElementById('pm-stats').innerHTML = statsHtml.join('') || '<p style="color:var(--gris);font-size:13px;">Sin métricas disponibles.</p>';
   const links = [];
-  if(a.ig && a.igShow) links.push('<a class="profile-link" href="https://instagram.com/' + a.ig.replace('@','') + '" target="_blank">📱 Instagram ' + a.ig + '</a>');
+  if(a.ig && a.igShow) links.push('<a class="profile-link" href="https://instagram.com/' + a.ig.replace('@','') + '" target="_blank" rel="noopener">📱 Instagram ' + a.ig + '</a>');
   if(a.tiktok && a.tiktokShow) links.push('<a class="profile-link" href="#">TikTok ' + a.tiktok + '</a>');
-  if(a.spotifyUrl) links.push('<a class="profile-link" href="' + a.spotifyUrl + '" target="_blank">🎵 Spotify</a>');
-  if(a.youtubeUrl) links.push('<a class="profile-link" href="' + a.youtubeUrl + '" target="_blank">▶️ YouTube</a>');
+  if(a.spotifyUrl) links.push('<a class="profile-link" href="' + a.spotifyUrl + '" target="_blank" rel="noopener">🎵 Spotify</a>');
+  if(a.youtubeUrl) links.push('<a class="profile-link" href="' + a.youtubeUrl + '" target="_blank" rel="noopener">▶️ YouTube</a>');
   document.getElementById('pm-links').innerHTML = links.join('') || '<span style="font-size:13px;color:var(--gris)">Sin redes añadidas.</span>';
   document.getElementById('pm-links-title').style.display = 'block';
   document.getElementById('overlay-perfil').classList.add('open');
@@ -1385,96 +1247,10 @@ function cambiarFotoPerfil(url) {
 }
 
 function cerrarPerfil(e) { if(e.target===document.getElementById('overlay-perfil')) cerrarOverlay('overlay-perfil'); }
-function cerrarFormulario(e) { if(e.target===document.getElementById('overlay-form')) cerrarOverlay('overlay-form'); }
 function cerrarOverlay(id) { document.getElementById(id).classList.remove('open'); }
-function abrirFormulario() { document.getElementById('overlay-form').classList.add('open'); }
 
-async function guardarArtista() {
-  const nombre = document.getElementById('f-nombre').value.trim();
-  if(!nombre) { alert('El nombre es obligatorio.'); return; }
-  const nuevo = {
-    nombre,
-    categoria: document.getElementById('f-categoria').value,
-    pais: document.getElementById('f-pais').value,
-    bio: document.getElementById('f-bio').value,
-    foto: fFotos[0] || null,
-    foto2: fFotos[1] || null,
-    foto3: fFotos[2] || null,
-    fotos: fFotos.length ? fFotos : null,
-    spotify: document.getElementById('f-spotify').value,
-    spotify_show: document.getElementById('f-spotify-show').checked,
-    spotify_url: document.getElementById('f-spotify-url').value,
-    youtube: document.getElementById('f-youtube').value,
-    youtube_show: document.getElementById('f-youtube-show').checked,
-    youtube_url: document.getElementById('f-youtube-url').value,
-    ig: document.getElementById('f-ig').value,
-    ig_show: document.getElementById('f-ig-show').checked,
-    tiktok: document.getElementById('f-tiktok').value,
-    tiktok_show: document.getElementById('f-tiktok-show').checked,
-    engagement: document.getElementById('f-engagement').value,
-    tarifa: document.getElementById('f-tarifa').value,
-  };
-  nuevo.created_at = new Date().toISOString();
-  const {error} = await sb.from('artistas').insert([nuevo]);
-  if(error) { alert('Error al guardar: ' + error.message); return; }
-  fFotos = [];
-  cerrarOverlay('overlay-form');
-  document.querySelectorAll('#overlay-form input, #overlay-form textarea').forEach(el=>{ if(el.type==='checkbox') el.checked=false; else el.value=''; });
-  renderFotosGrid('f');
-  await cargarConfig();
-}
-
-async function handleUpload(input, hiddenId, statusId) {
-  const file = input.files[0];
-  if(!file) return;
-  const statusEl = document.getElementById(statusId);
-  statusEl.textContent = 'Subiendo...';
-  const ext = file.name.split('.').pop();
-  const path = 'fotos/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.' + ext;
-  const {data, error} = await sb.storage.from('artistas').upload(path, file, {upsert:true});
-  if(error) { statusEl.textContent = 'Error: ' + error.message; return; }
-  const {data: urlData} = sb.storage.from('artistas').getPublicUrl(path);
-  document.getElementById(hiddenId).value = urlData.publicUrl;
-  statusEl.textContent = '✓ ' + file.name;
-}
-
-async function cargarArtistas() {
-  const {data, error} = await sb.from('artistas').select('*').order('nombre', {ascending: true});
-  if(error) { console.error('Error cargando artistas:', error.message); return; }
-  artistas = (data || []).map(a => ({
-    id: a.id,
-    nombre: a.nombre,
-    categoria: a.categoria,
-    pais: a.pais,
-    bio: a.bio,
-    foto: a.foto,
-    foto2: a.foto2,
-    foto3: a.foto3,
-    fotos: Array.isArray(a.fotos) ? a.fotos : null,
-    spotify: a.spotify,
-    spotifyShow: a.spotify_show,
-    spotifyUrl: a.spotify_url,
-    youtube: a.youtube,
-    youtubeShow: a.youtube_show,
-    youtubeUrl: a.youtube_url,
-    ig: a.ig,
-    igShow: a.ig_show,
-    tiktok: a.tiktok,
-    tiktokShow: a.tiktok_show,
-    engagement: a.engagement,
-    tarifa: a.tarifa,
-  }));
-  renderizar();
-  actualizarLanding();
-}
-
-cargarConfig().then(rutaInicial);
-
-// Inicializar grids de fotos vacíos al cargar
-document.addEventListener('DOMContentLoaded', function() {
-  renderFotosGrid('f');
-  renderFotosGrid('e');
-});
+cargarArtistas();
+rutaInicial();
 
 // Gestionar botón atrás/adelante
 window.addEventListener('popstate', function(e) {
@@ -1528,145 +1304,5 @@ document.addEventListener('DOMContentLoaded', function(){
 
 </script>
 
-<div class="overlay" id="overlay-edit" onclick="cerrarEdit(event)">
-  <div class="form-modal">
-    <h2>Editar artista</h2>
-    <input type="hidden" id="e-idx">
-    <div class="form-row">
-      <div class="form-group"><label>Nombre artístico</label><input type="text" id="e-nombre" placeholder="Ej: María Sánchez"></div>
-      <div class="form-group"><label>Categoría</label>
-        <select id="e-categoria"><option>Música</option><option>Influencer</option><option>Modelo</option><option>Arte Visual</option><option>Entretenimiento</option></select>
-      </div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>País</label><input type="text" id="e-pais" placeholder="Ej: España"></div>
-      <div class="form-group"><label>Tarifa orientativa</label><input type="text" id="e-tarifa" placeholder="Ej: 300–800€"></div>
-    </div>
-    <div class="form-group">
-      <label>📸 Fotos del artista <span style="font-weight:400;color:var(--gris)">(hasta 6 · la primera es la principal)</span></label>
-      <div class="fotos-upload-grid" id="e-fotos-grid"></div>
-      <input type="file" id="e-foto-file-input" accept="image/*" style="display:none" onchange="handleFotoSlot(this,'e')">
-      <div class="upload-status" id="e-fotos-status"></div>
-    </div>
-    <div class="form-group"><label>Bio corta</label><textarea id="e-bio" placeholder="3-4 líneas describiendo al artista..."></textarea></div>
-    <div class="form-row">
-      <div class="form-group"><label>🎵 Spotify (oyentes/mes)</label><input type="text" id="e-spotify" placeholder="Ej: 1.2K">
-        <div class="checkbox-row"><input type="checkbox" id="e-spotify-show"><label for="e-spotify-show">Mostrar</label></div>
-      </div>
-      <div class="form-group"><label>▶️ YouTube (suscriptores)</label><input type="text" id="e-youtube" placeholder="Ej: 352">
-        <div class="checkbox-row"><input type="checkbox" id="e-youtube-show"><label for="e-youtube-show">Mostrar</label></div>
-      </div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>🔗 URL Spotify</label><input type="text" id="e-spotify-url" placeholder="https://open.spotify.com/..."></div>
-      <div class="form-group"><label>🔗 URL YouTube</label><input type="text" id="e-youtube-url" placeholder="https://youtube.com/..."></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>📱 Instagram</label><input type="text" id="e-ig" placeholder="@usuario">
-        <div class="checkbox-row"><input type="checkbox" id="e-ig-show"><label for="e-ig-show">Mostrar</label></div>
-      </div>
-      <div class="form-group"><label>TikTok</label><input type="text" id="e-tiktok" placeholder="@usuario">
-        <div class="checkbox-row"><input type="checkbox" id="e-tiktok-show"><label for="e-tiktok-show">Mostrar</label></div>
-      </div>
-    </div>
-    <div class="form-group"><label>Engagement rate</label><input type="text" id="e-engagement" placeholder="Ej: 4.2%"></div>
-    <div class="modal-actions">
-      <button class="btn-cancel" style="color:#E24B4A;border-color:#E24B4A;" onclick="eliminarArtista()">Eliminar</button>
-      <button class="btn-cancel" onclick="cerrarOverlay('overlay-edit')">Cancelar</button>
-      <button class="btn-save" onclick="guardarEdicion()">Guardar cambios</button>
-    </div>
-  </div>
-</div>
-
-<script>
-function abrirEditar(idx) {
-  const a = artistas[idx];
-  document.getElementById('e-idx').value = idx;
-  document.getElementById('e-nombre').value = a.nombre || '';
-  document.getElementById('e-categoria').value = a.categoria || 'Música';
-  document.getElementById('e-pais').value = a.pais || '';
-  document.getElementById('e-bio').value = a.bio || '';
-  document.getElementById('e-spotify').value = a.spotify || '';
-  document.getElementById('e-spotify-show').checked = a.spotifyShow !== false;
-  document.getElementById('e-spotify-url').value = a.spotifyUrl || '';
-  document.getElementById('e-youtube').value = a.youtube || '';
-  document.getElementById('e-youtube-show').checked = a.youtubeShow !== false;
-  document.getElementById('e-youtube-url').value = a.youtubeUrl || '';
-  document.getElementById('e-ig').value = a.ig || '';
-  document.getElementById('e-ig-show').checked = a.igShow !== false;
-  document.getElementById('e-tiktok').value = a.tiktok || '';
-  document.getElementById('e-tiktok-show').checked = a.tiktokShow === true;
-  document.getElementById('e-engagement').value = a.engagement || '';
-  document.getElementById('e-tarifa').value = a.tarifa || '';
-  // Fotos
-  eFotos = getFotosArtista(a).slice();
-  renderFotosGrid('e');
-  document.getElementById('overlay-edit').classList.add('open');
-}
-
-async function guardarEdicion() {
-  const idx = parseInt(document.getElementById('e-idx').value);
-  const id = artistas[idx].id;
-  const cambios = {
-    nombre: document.getElementById('e-nombre').value,
-    categoria: document.getElementById('e-categoria').value,
-    pais: document.getElementById('e-pais').value,
-    foto: eFotos[0] || null,
-    foto2: eFotos[1] || null,
-    foto3: eFotos[2] || null,
-    fotos: eFotos.length ? eFotos : null,
-    bio: document.getElementById('e-bio').value,
-    spotify: document.getElementById('e-spotify').value,
-    spotify_show: document.getElementById('e-spotify-show').checked,
-    spotify_url: document.getElementById('e-spotify-url').value,
-    youtube: document.getElementById('e-youtube').value,
-    youtube_show: document.getElementById('e-youtube-show').checked,
-    youtube_url: document.getElementById('e-youtube-url').value,
-    ig: document.getElementById('e-ig').value,
-    ig_show: document.getElementById('e-ig-show').checked,
-    tiktok: document.getElementById('e-tiktok').value,
-    tiktok_show: document.getElementById('e-tiktok-show').checked,
-    engagement: document.getElementById('e-engagement').value,
-    tarifa: document.getElementById('e-tarifa').value,
-  };
-  const {error} = await sb.from('artistas').update(cambios).eq('id', id);
-  if(error) { alert('Error al guardar: ' + error.message); return; }
-  eFotos = [];
-  cerrarOverlay('overlay-edit');
-  await cargarArtistas();
-}
-
-async function eliminarArtista() {
-  if(!confirm('¿Seguro que quieres eliminar este artista?')) return;
-  const idx = parseInt(document.getElementById('e-idx').value);
-  const id = artistas[idx].id;
-  const {error} = await sb.from('artistas').delete().eq('id', id);
-  if(error) { alert('Error al eliminar: ' + error.message); return; }
-  cerrarOverlay('overlay-edit');
-  await cargarArtistas();
-}
-
-function cerrarEdit(e) {
-  if(e.target === document.getElementById('overlay-edit')) cerrarOverlay('overlay-edit');
-}
-</script>
-<script>
-(function(){
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('admin') === 'Nuevaera27') {
-    sessionStorage.setItem('cg_admin', '1');
-  }
-  if (sessionStorage.getItem('cg_admin') === '1') {
-    document.body.classList.add('admin-mode');
-    // Crear panel de categorías admin
-    const panel = document.createElement('div');
-    panel.id = 'admin-cats-panel-wrap';
-    panel.style.cssText = 'position:fixed;bottom:1rem;right:1rem;z-index:999;background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:1rem 1.25rem;min-width:200px;box-shadow:0 4px 20px rgba(0,0,0,0.12);';
-    panel.innerHTML = '<div style="font-size:11px;font-weight:500;color:var(--gris);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Categorías visibles</div><div id="admin-cats-panel"></div>';
-    document.body.appendChild(panel);
-    setTimeout(renderCatAdmin, 100);
-  }
-})();
-</script>
 </body>
 </html>
